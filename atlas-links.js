@@ -24,7 +24,7 @@
     politics: ["https://world-politics-atlas.vercel.app/", "🏛️", "World Politics Atlas", "Governments, parties, elections, movements and leaders"],
     games: ["https://world-games-atlas.vercel.app/", "🎮", "World Games Atlas", "Board games, video games, toys, puzzles and players"],
     weather: ["https://world-weather-atlas.vercel.app/", "🌦️", "World Weather Atlas", "Clouds, storms, floods, heat waves and climates"],
-    music: ["https://world-music-atlas.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
+    music: ["https://world-music-atlas-psi.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
     brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"]
   };
   const K = k => "browse.html?kind=" + k;
