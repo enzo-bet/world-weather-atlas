@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn online · World Weather Atlas</title>
+<meta name="description" content="The best places to learn about weather: forecasts and warnings, clouds and the sky, climate data and staying safe.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="online">
+<main>
+  <section class="hero">
+    <p class="kicker">Learn</p>
+    <h1>Learn <span class="grad">online</span></h1>
+    <p class="lead" id="lead">For thousands of entries, browse the <a href="browse.html?kind=cloud">clouds</a>, <a href="browse.html?kind=cyclone">hurricanes</a> and <a href="browse.html?kind=flood">floods</a>.</p>
+  </section>
+  <div class="toolbar">
+    <input id="oq" type="search" placeholder="Search a site or subject…" aria-label="Search learning sites">
+    <label class="chk"><input type="checkbox" id="free"> Only free</label>
+  </div>
+  <div class="fields" id="cats"></div>
+  <div id="out"></div>
+  <p class="muted" style="font-size:12.5px;margin-top:24px">"Free" means the main learning material can be used without paying; some sites also sell certificates or extras. This site isn't connected to any of them. Know a great site that's missing? Tell us on the <a href="contact.html">contact page</a>.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="weatherart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { esc } = MA, $ = s => document.querySelector(s);
+  // [name, address, what it is, free (1) or partly paid (0)]
+  const SITES = {
+    "🌦️ Forecasts and warnings": [
+      ["World Meteorological Organization: weather", "https://worldweather.wmo.int", "Official forecasts from national weather services worldwide.", 1],
+      ["Met Office", "https://www.metoffice.gov.uk", "The UK's national weather service, with clear guides to weather.", 1],
+      ["US National Weather Service", "https://www.weather.gov", "Forecasts and warnings for the United States.", 1],
+      ["Zoom Earth", "https://zoom.earth", "Live satellite pictures of storms and clouds.", 1]
+    ],
+    "☁️ Clouds and sky": [
+      ["WMO International Cloud Atlas", "https://cloudatlas.wmo.int", "The official guide to every cloud type.", 1],
+      ["Cloud Appreciation Society", "https://cloudappreciationsociety.org", "Cloud spotting for everyone.", 1],
+      ["NASA GLOBE Observer", "https://observer.globe.gov", "Photograph clouds for NASA science.", 1]
+    ],
+    "📈 Climate": [
+      ["NASA Climate", "https://science.nasa.gov/climate-change/", "How and why the climate is changing.", 1],
+      ["Our World in Data: climate", "https://ourworldindata.org/climate-change", "Charts of temperatures and emissions.", 1],
+      ["Copernicus Climate Change Service", "https://climate.copernicus.eu", "Europe's monthly climate bulletins.", 1]
+    ],
+    "🛡️ Staying safe": [
+      ["Ready.gov: severe weather", "https://www.ready.gov/severe-weather", "How to prepare for storms, floods and heat.", 1],
+      ["Red Cross: emergency preparedness", "https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html", "Get ready for weather emergencies.", 1]
+    ]
+  };
+  const total = Object.values(SITES).reduce((s, L) => s + L.length, 0);
+  $("#lead").insertAdjacentHTML("afterbegin", `${total} of the best places to learn on the internet, picked by subject. Most are free. `);
+  let cat = "";
+  $("#cats").innerHTML = `<button type="button" data-c="" class="on">Everything</button>` + Object.keys(SITES).map(c => `<button type="button" data-c="${esc(c)}">${esc(c)} <small>${SITES[c].length}</small></button>`).join("");
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+  function render() {
+    const q = $("#oq").value.trim().toLowerCase(), free = $("#free").checked;
+    $("#out").innerHTML = Object.entries(SITES).filter(([c]) => !cat || c === cat).map(([c, L]) => {
+      const M = L.filter(s => (!free || s[3]) && (!q || (s[0] + " " + s[2] + " " + c).toLowerCase().includes(q)));
+      return M.length ? `<div class="ysec"><h2>${esc(c)}</h2></div><div class="osites">${M.map(s => `<a class="osite" href="${s[1]}" target="_blank" rel="noopener">
+        <img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(s[1]))}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+        <div><b>${esc(s[0])}</b><p>${esc(s[2])}</p><small>${esc(host(s[1]))} · ${s[3] ? "Free" : "Free and paid"}</small></div></a>`).join("")}</div>` : "";
+    }).join("") || `<p class="muted">Nothing matches.</p>`;
+  }
+  $("#oq").addEventListener("input", render); $("#free").addEventListener("change", render);
+  $("#cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; document.querySelectorAll("#cats button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+  render();
+})();
+</script>
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Weather Atlas · Clouds, storms, climates and the people who study the weather</title>
+<meta name="description" content="A free guide to weather: clouds, winds, rainbows and sky phenomena, climate zones, weather instruments, famous hurricanes, typhoons, tornadoes, blizzards, floods, heat waves and droughts, meteorologists and climate scientists.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="home">
+<main>
+  <section class="khero">
+    <div class="khero-text">
+      <p class="kicker">Free · Clouds · Storms · Climates · Records · Scientists</p>
+      <h1>The weather <span class="grad">of the whole world</span></h1>
+      <p class="lead">Every type of cloud, the winds of the world, rainbows, lightning and auroras, climate zones and the instruments that measure the weather, the most famous hurricanes, typhoons, tornadoes and blizzards, great floods, heat waves and droughts, and the meteorologists and climate scientists who study them. Click anything for its story.</p>      <div class="hsearch"><input type="search" id="hq" placeholder="Search clouds, hurricanes, winds, floods…" aria-label="Search the whole atlas" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
+      <div class="qchips" id="qchips" aria-label="Search ideas"></div>
+    </div>
+    <div class="stack" aria-hidden="true" id="herostack"></div>
+  </section>  <div class="kstats" id="stats"></div>
+  <nav class="jump" id="jump" aria-label="Jump to a group"></nav>
+  <section class="ksec"><div class="ksech"><h2>Explore by kind</h2><p class="muted">Sky, storms, extremes and people.</p></div><div class="subjects" id="subjects"></div></section>
+  <section class="ksec"><div class="ksech"><h2>Today's picks</h2><p class="muted" id="today"></p></div><div class="picks3" id="picks"></div></section>
+  <section class="ksec"><div class="ksech"><h2>Interactive</h2></div>
+    <nav class="discover" aria-label="Interactive">
+      <a href="timeline.html" style="--c:#38bdf8"><span>📅</span><b>Weather timeline</b><small>Pick a decade and see the great storms, floods and heat waves</small></a>
+      <a href="quiz.html" style="--c:#fbbf24"><span>❓</span><b>Quizzes</b><small>Name the cloud, which storm came first, which country?</small></a>
+      <a href="learn-online.html" style="--c:#a78bfa"><span>🌐</span><b>Learn online</b><small>Forecasts, cloud spotting, climate data and storm safety</small></a>
+      <a href="#" data-surprise style="--c:#7ee8d6"><span>🎲</span><b>Surprise me</b><small>Change the forecast</small></a>
+  <div id="groups"></div>
+</main>
+<script src="data-index.js"></script>
+<script src="data-top.js"></script>
+<script src="weatherart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, GROUPS, GICON, GNAME, card, esc, commons, first } = MA, $ = s => document.querySelector(s);
+  document.getElementById("herostack").innerHTML = `<svg viewBox="0 0 220 160" class="cardsvg">${WeatherArt.E.sun(40)}</svg>`;
+  const T0 = typeof EDU_TYPES !== "undefined" ? EDU_TYPES : {};
+  const kinds = Object.keys(KINDS).filter(k => T0[k] && T0[k].count);
+  const cnt = k => T0[k] && T0[k].count ? T0[k].count : 0;
+  const total = kinds.reduce((s, k) => s + cnt(k), 0);
+  const stat = (v, l) => v ? `<div><b>${v.toLocaleString("en")}</b><span>${l}</span></div>` : "";
+  $("#stats").innerHTML = stat(total, "entries") + stat(cnt("cyclone"), "hurricanes and typhoons") + stat(cnt("tornado") + cnt("winter"), "tornadoes and storms") + stat(cnt("flood") + cnt("heat"), "floods, heat waves and droughts") + stat(cnt("cloud") + cnt("wind") + cnt("phenom"), "clouds, winds and phenomena") + stat(cnt("meteorologist") + cnt("climatologist"), "scientists");
+  const CH = ["Cumulonimbus", "Hurricane Katrina", "Rainbow", "Aurora", "Monsoon", "Lightning", "Mistral", "Tornado Alley", "Dust Bowl", "Barometer"];
+  $("#qchips").innerHTML = "<span>Try:</span>" + CH.map(c => `<button type="button">${esc(c)}</button>`).join("");
+  $("#qchips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#hq").value = b.textContent; $("#hq").focus(); $("#hq").dispatchEvent(new Event("input")); });
+  const GCOL = { Sky: "#38bdf8", Storms: "#a78bfa", Extremes: "#ff8a5c", People: "#fbbf24" };
+  $("#subjects").innerHTML = GROUPS.map(g => { const ks = kinds.filter(k => KINDS[k][3] === g); if (!ks.length) return "";
+    const ph = ks.flatMap(k => ((window.EDU_TOP || {})[k] || []).filter(x => x[3] && !/\.svg$/i.test(x[3])).slice(0, 2)).slice(0, 3);
+    return `<div class="subj" style="--c:${GCOL[g]}"><a class="subj-pics" href="#g-${g}" aria-hidden="true" tabindex="-1">${ph.map(x => `<img src="${commons(x[3], 240)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</a><a class="subj-h" href="#g-${g}"><span class="si">${GICON[g]}</span><b>${GNAME[g]}</b><small>${ks.reduce((s, k) => s + cnt(k), 0).toLocaleString("en")} entries</small></a><div class="subj-k">${ks.map(k => `<a href="browse.html?kind=${k}">${KINDS[k][1]} ${esc(KINDS[k][0])}</a>`).join("")}</div></div>`; }).join("");
+  $("#jump").innerHTML = "<span>Jump to</span>" + GROUPS.filter(g => kinds.some(k => KINDS[k][3] === g)).map(g => `<a href="#g-${g}">${GICON[g]} ${g}</a>`).join("");
+  const day = Math.floor(Date.now() / 864e5), T = window.EDU_TOP || {};
+  const pickOf = L => L.length ? L[day % L.length] : null;
+  const P = [["☁️ Sky wonder of the day", ["cloud", "phenom", "wind"].flatMap(k => (T[k] || []).filter(x => x[3]).map(x => [k, x]))], ["🌀 Storm of the day", ["cyclone", "tornado", "winter", "flood", "heat"].flatMap(k => (T[k] || []).filter(x => x[3]).map(x => [k, x]))], ["🧑‍🔬 Scientist of the day", ["meteorologist", "climatologist"].flatMap(k => (T[k] || []).filter(x => x[3]).map(x => [k, x]))]].map(([t, L]) => [t, pickOf(L)]).filter(p => p[1]);
+  $("#today").textContent = new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" }) + ": a new set every day.";
+  $("#picks").innerHTML = P.map(([t, [k, x]], i) => `<article class="pick" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" style="--c:${KINDS[k][2]}">
+      <p class="pk">${t}</p><div class="pv">${x[3] ? `<img src="${commons(x[3], 400)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : (window.WeatherArt && WeatherArt.draw(k, x)) || `<div class="pel"><b>${KINDS[k][1]}</b></div>`}</div>
+      <h3>${esc(x[0].charAt(0).toUpperCase() + x[0].slice(1))}</h3><p class="pt" id="pt${i}">${esc([first(x[8]), first(x[9])].filter(Boolean).join(" · ") || KINDS[k][0])}</p></article>`).join("");
+  P.forEach(([, [, x]], i) => { if (!x[4]) return; fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(x[4].replace(/ /g, "_"))).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(s => { if (s && s.extract) { const el = document.getElementById("pt" + i); el.textContent = s.extract.length > 220 ? s.extract.slice(0, 217).replace(/\s+\S*$/, "") + "…" : s.extract; } }); });
+  const ROWS = ["cloud", "wind", "phenom", "climate", "instrument", "cyclone", "tornado", "winter", "flood", "heat", "meteorologist", "climatologist"].filter(k => kinds.includes(k) && (T[k] || []).length);
+  $("#groups").innerHTML = GROUPS.map(g => { const ks = ROWS.filter(k => KINDS[k][3] === g), all = kinds.filter(k => KINDS[k][3] === g); if (!all.length) return "";
+    return `<section class="hgroup" id="g-${g}" style="--c:${GCOL[g]}"><div class="hgh"><h2>${GICON[g]} ${GNAME[g]}</h2><div class="hgk">${all.map(k => `<a href="browse.html?kind=${k}">${esc(KINDS[k][0])} <small>${cnt(k).toLocaleString("en")}</small></a>`).join("")}</div></div>
+      ${ks.map(k => `<div class="rowh"><h3>${KINDS[k][1]} Best-known ${esc(T0[k].n.toLowerCase())}</h3><a href="browse.html?kind=${k}">See all ${cnt(k).toLocaleString("en")} →</a></div><div class="row" id="row-${k}"></div>`).join("")}</section>`; }).join("");
+  ROWS.forEach(k => { const list = T[k] || []; (window.EDU = window.EDU || {})[k] = (window.EDU[k] || list); document.getElementById("row-" + k).innerHTML = list.slice(0, 14).map((x, i) => card(k, x, i + 1)).join(""); });
+  kinds.forEach(k => { (window.EDU = window.EDU || {})[k] = window.EDU[k] || T[k] || []; });
+  // search everything: the index (data-search.js) loads the first time someone types
+  let S = null, sel = -1, hits = [];
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const getIndex = () => S || (S = new Promise(ok => { const s = document.createElement("script"); s.src = "data-search.js"; s.onload = () => { const out = [];
+    for (const k in (window.EDU_SEARCH || {})) if (KINDS[k]) window.EDU_SEARCH[k].forEach((x, i) => out.push([norm(x[0]), k, x[0], x[1], x[2], x[3] || i])); ok(out); }; s.onerror = () => ok([]); document.head.appendChild(s); }));
+  async function search() {
+    const q = norm($("#hq").value.trim()), box = $("#hres");
+    if (q.length < 2) { box.hidden = true; return; }
+    box.hidden = false; if (!S) box.innerHTML = "<p>Loading the search index…</p>";
+    const I = await getIndex(); if (norm($("#hq").value.trim()) !== q) return;
+    const starts = [], has = [];
+    for (const r of I) { const p = r[0].indexOf(q); if (p === 0) starts.push(r); else if (p > 0) has.push(r); }
+    const rank = (a, b) => b[5] - a[5];
+    hits = starts.sort(rank).concat(has.sort(rank)).slice(0, 30); sel = -1;
+    box.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" data-i="${i}"><i>${KINDS[h[1]][1]}</i>${esc(h[2])}<small>${esc(KINDS[h[1]][0])}${h[4] ? " · " + MA.yearTxt(h[4]) : ""}</small></button>`).join("") : "<p>Nothing found. Try fewer letters.</p>";
+  }
+  let tmr; $("#hq").addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(search, 120); });
+  $("#hq").addEventListener("focus", () => { getIndex(); if ($("#hq").value.trim().length > 1) $("#hres").hidden = false; });
+  $("#hq").addEventListener("keydown", e => { const B = [...document.querySelectorAll("#hres button")]; if (!B.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + B.length) % B.length; B.forEach((b, i) => b.classList.toggle("on", i === sel)); B[sel].scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter") B[Math.max(sel, 0)].click(); if (e.key === "Escape") $("#hres").hidden = true; });
+  $("#hres").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const h = hits[+b.dataset.i]; $("#hres").hidden = true; MA.open(h[1], h[3]); });
+  document.addEventListener("click", e => { if (!e.target.closest(".hsearch")) $("#hres").hidden = true; });
+})();
+</script>
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+</body>
+</html>

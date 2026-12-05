@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse · World Weather Atlas</title>
+<meta name="description" content="Browse every list in the World Weather Atlas by kind, country, group and decade.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="browse">
+<main>
+  <section class="bhero" id="bhero">
+    <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
+    <p class="kicker" id="bkick">Browse</p>
+    <h1 id="btitle">Browse</h1>
+    <p class="lead" id="blead"></p>
+    <nav class="gnav" id="gnav" aria-label="All groups"></nav>
+    <nav class="ktabs" id="ktabs" aria-label="Other kinds in this group"></nav>
+  </section>
+  <div class="blayout">
+    <aside class="side" id="side">
+      <h3>Browse by</h3>
+      <div class="seg" id="bytabs"></div>
+      <input type="search" id="gq" placeholder="Find…" aria-label="Find a group">
+      <div class="glist" id="glist"></div>
+    </aside>
+    <section>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search names, fields, people, places…" aria-label="Search">
+        <select id="sort" aria-label="Sort"><option value="s">Best known first</option><option value="n">A to Z</option><option value="-y">Newest first</option><option value="y">Oldest first</option><option value="f">Most speakers</option></select>
+        <label class="chk"><input type="checkbox" id="pics"> Only with pictures</label>
+      </div>
+      <div class="letters" id="letters" aria-label="Filter by first letter"></div>
+      <div class="active" id="active"></div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+      <p style="text-align:center;margin-top:18px"><button type="button" class="btn" id="more" hidden>Show more</button></p>
+      <p class="muted" style="font-size:12.5px;margin-top:20px" id="bnote"></p>
+    </section>
+  </div>
+</main>
+<script src="data-index.js"></script>
+<script src="weatherart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script src="browse.js"></script>
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+</body>
+</html>

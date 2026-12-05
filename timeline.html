@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather timeline · World Weather Atlas</title>
+<meta name="description" content="Pick a decade and see its great hurricanes, tornadoes, blizzards, floods, heat waves and droughts.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="timeline">
+<main class="tool">
+  <section class="hero" style="text-align:center"><p class="kicker">Interactive · Weather timeline</p><h1>Pick a decade, <span class="grad">see its wildest weather</span></h1><p class="lead" style="margin:0 auto">Hurricanes, typhoons, tornadoes, blizzards, floods, heat waves and droughts, in the order they struck.</p></section>
+  <div class="tpanel"><p class="flabel">Era</p><div class="chips" id="era"></div><p class="flabel">Decade</p><div class="chips" id="dec"></div><p class="flabel">Show</p><div class="chips" id="kinds"></div></div>
+  <h2 id="ttl" style="margin-top:18px"></h2><p class="muted" id="cnt"></p><div class="tl-list" id="list"></div>
+</main>
+<script src="data-index.js"></script>
+<script src="weatherart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc } = MA, $ = s => document.querySelector(s), T0 = typeof EDU_TYPES !== "undefined" ? EDU_TYPES : {};
+  const KS = ["cyclone", "tornado", "winter", "flood", "heat", "instrument"].filter(k => T0[k]);
+  const ERAS = [["Before 1900", -3000, 1890], ["1900 to 1959", 1900, 1950], ["1960 to 1999", 1960, 1990], ["Since 2000", 2000, 2020]];
+  let era = 2, dec = 1980; const on = new Set(KS);
+  function chips() {
+    $("#era").innerHTML = ERAS.map((e, i) => `<button type="button" data-i="${i}"${i === era ? ' class="on"' : ""}>${e[0]}</button>`).join("");
+    const [, a, b] = ERAS[era], L = era === 0 ? [-3000, 1500, 1700, 1800, 1850, 1870, 1880, 1890] : Array.from({ length: (b - a) / 10 + 1 }, (_, i) => a + i * 10);
+    if (!L.includes(dec)) dec = L[L.length - 1];
+    $("#dec").innerHTML = L.map(d => `<button type="button" data-d="${d}"${d === dec ? ' class="on"' : ""}>${d === -3000 ? "Before 1500" : d < 1800 ? d + "s–" : d + "s"}</button>`).join("");
+    $("#kinds").innerHTML = KS.map(k => `<button type="button" data-k="${k}"${on.has(k) ? ' class="on"' : ""}>${KINDS[k][1]} ${esc(KINDS[k][0])}</button>`).join("");
+  }
+  const span = d => d === -3000 ? [-9999, 1499] : d === 1500 ? [1500, 1699] : d === 1700 ? [1700, 1799] : d === 1800 ? [1800, 1849] : d === 1850 ? [1850, 1869] : [d, d + 9];
+  function draw() {
+    const [a, b] = span(dec), out = [];
+    KS.filter(k => on.has(k)).forEach(k => (window.EDU[k] || []).forEach(x => { const y = x[2]; if (y && y >= a && y <= b) out.push([y, k, x]); }));
+    out.sort((p, q) => p[0] - q[0] || q[2][5] - p[2][5]);
+    $("#ttl").textContent = dec === -3000 ? "Before 1500" : a + " to " + b;
+    $("#cnt").textContent = out.length ? `${out.length.toLocaleString("en")} entries, oldest first.` : "Nothing recorded for this time with these filters.";
+    $("#list").innerHTML = out.slice(0, 400).map((p, i) => `<button type="button" class="tl-item" data-i="${i}"><b>${MA.yearTxt(p[0])}</b><span style="font-size:20px">${KINDS[p[1]][1]}</span><span>${esc(MA.nm(p[2]))}<small>${esc(KINDS[p[1]][0])}${MA.first(p[2][10]) ? " · " + esc(MA.first(p[2][10])) : ""}</small></span></button>`).join("");
+    $("#list").onclick = e => { const it = e.target.closest(".tl-item"); if (it) { const p = out[+it.dataset.i]; MA.detail(p[1], p[2]); } };
+  }
+  $("#era").onclick = e => { const b = e.target.closest("button"); if (!b) return; era = +b.dataset.i; chips(); draw(); };
+  $("#dec").onclick = e => { const b = e.target.closest("button"); if (!b) return; dec = +b.dataset.d; chips(); draw(); };
+  $("#kinds").onclick = e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k; on.has(k) ? on.delete(k) : on.add(k); chips(); draw(); };
+  chips(); $("#cnt").textContent = "Loading the lists…"; Promise.all(KS.map(MA.loadKind)).then(draw);
+})();
+</script><script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+</body>
+</html>

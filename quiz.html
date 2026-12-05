@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizzes · World Weather Atlas</title>
+<meta name="description" content="Weather quizzes: name the cloud or storm from its picture, which storm came first, and which country it hit.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="quiz">
+<main>
+  <section class="hero" style="text-align:center">
+    <p class="kicker">Interactive · Quizzes</p>
+    <h1>Test your <span class="grad">weather knowledge</span></h1>
+    <p class="lead" style="margin:0 auto">Pick a quiz. Each answer shows the right one, and your best streak is saved in this browser.</p>
+  </section>
+  <div class="quiz">
+    <div class="qkinds" id="modes"><button type="button" data-m="old" class="on">📸 Name it</button><button type="button" data-m="big">⏳ Which came first?</button><button type="button" data-m="ctry">🌍 Which country?</button></div>
+    <div class="qscore"><div><b id="sc">0</b><span>score</span></div><div><b id="st">0</b><span>streak</span></div><div><b id="be">0</b><span>best streak</span></div></div>
+    <div class="qbox" id="qbox"><p class="muted">Loading…</p></div>
+    <p class="qmsg" id="msg" aria-live="polite"></p>
+    <button type="button" class="btn" id="nxt" hidden>Next question →</button>
+  </div>
+</main>
+<script src="data-index.js"></script>
+<script src="weatherart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { esc, commons, clean, first } = MA, $ = s => document.querySelector(s);
+  const T0 = typeof EDU_TYPES !== "undefined" ? EDU_TYPES : {};
+  const KS = ["cloud", "phenom", "wind", "cyclone", "tornado", "winter", "flood", "heat", "meteorologist", "instrument"].filter(k => T0[k]);
+  let mode = "old", score = 0, streak = 0, best = {}, cur = null, P = {};
+  try { best = JSON.parse(localStorage.getItem("wwe-quiz-best") || "{}") || {}; } catch (e) {}
+  const pick = L => L[Math.floor(Math.random() * L.length)], shuffle = L => L.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  const nm = x => { const n = MA.nm(x); return n.charAt(0).toUpperCase() + n.slice(1); };
+  const ctry = x => clean(x[8]).split("|").filter(Boolean);
+  const cen = y => y < 0 ? `${Math.floor((-y - 1) / 100) + 1}. century BC` : `${Math.floor((y - 1) / 100) + 1}. century`;
+  const cenTxt = s => s.replace(/^(\d+)\. /, (m, n) => n + ((n % 10 > 3 || [11, 12, 13].includes(n % 100) || n % 10 === 0) ? "th " : ["th", "st", "nd", "rd"][n % 10] + " "));  function q() {
+    $("#msg").textContent = ""; $("#nxt").hidden = true;
+    if (mode === "old") {
+      const L = ["cloud", "phenom", "instrument", "cyclone"].flatMap(k => (P[k] || []).slice(0, 150).filter(x => x[3] && !/\.svg$/i.test(x[3])).map(x => [k, x])); if (L.length < 8) { $("#qbox").innerHTML = "<p class='muted'>Loading…</p>"; return; }
+      const a = pick(L), others = shuffle(L.filter(o => o[0] === a[0] && o[1][1] !== a[1][1])).slice(0, 3);
+      cur = { ans: String(a[1][1]), item: a, why: `That is ${nm(a[1])}.` };
+      $("#qbox").innerHTML = `<p class="qq">Who or what is this?</p><div class="qwhere"><img src="${commons(a[1][3], 600)}" alt="" referrerpolicy="no-referrer"></div><div class="qopts">${shuffle([a, ...others]).map(o => `<button type="button" class="qopt" data-v="${o[1][1]}">${esc(nm(o[1]))}</button>`).join("")}</div>`;
+    } else if (mode === "big") {
+      const L = ["cyclone", "tornado", "winter", "flood", "heat"].flatMap(k => (P[k] || []).filter(x => x[2] && x[2] > 1000).map(x => [k, x]));
+      if (L.length < 10) { $("#qbox").innerHTML = "<p class='muted'>Loading…</p>"; return; }
+      let a = pick(L), b = pick(L), n = 0; while ((Math.abs(a[1][2] - b[1][2]) < 3 || a[1][1] === b[1][1]) && n++ < 60) b = pick(L);
+      const old = a[1][2] < b[1][2] ? a : b;
+      cur = { ans: String(old[1][1]), item: old, why: `${nm(a[1])}: ${MA.yearTxt(a[1][2])}. ${nm(b[1])}: ${MA.yearTxt(b[1][2])}.` };
+      $("#qbox").innerHTML = `<p class="qq">Which came first?</p><div class="qopts">${[a, b].map(o => `<button type="button" class="qopt" data-v="${o[1][1]}">${esc(nm(o[1]))}</button>`).join("")}</div>`;    } else {
+      const by = x => clean(x[8]).split("|").filter(Boolean);
+      const L = ["cyclone", "tornado", "flood", "heat", "winter", "wind"].flatMap(k => (P[k] || []).filter(x => by(x).length === 1).map(x => [k, x])), all = [...new Set(L.map(p => by(p[1])[0]))];
+      if (L.length < 8 || all.length < 4) { $("#qbox").innerHTML = "<p class='muted'>Loading…</p>"; return; }
+      const a = pick(L.slice(0, 300)), c = by(a[1])[0], opts = shuffle([c, ...shuffle(all.filter(o => o !== c)).slice(0, 3)]);
+      cur = { ans: c, item: a, why: `${nm(a[1])}: ${c}.` };
+      $("#qbox").innerHTML = `<p class="qq">Which country is <b>${esc(nm(a[1]))}</b> from?</p><div class="qopts">${opts.map(o => `<button type="button" class="qopt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    }
+  }  $("#qbox").addEventListener("click", e => {
+    const b = e.target.closest(".qopt"); if (!b || b.disabled) return; const ok = b.dataset.v === cur.ans;
+    document.querySelectorAll(".qopt").forEach(o => { o.disabled = true; if (o.dataset.v === cur.ans) o.classList.add("right"); else if (o === b) o.classList.add("wrong"); });
+    if (ok) { score++; streak++; if (streak > (best[mode] || 0)) { best[mode] = streak; try { localStorage.setItem("wwe-quiz-best", JSON.stringify(best)); } catch (e) {} } } else streak = 0;
+    $("#sc").textContent = score; $("#st").textContent = streak; $("#be").textContent = best[mode] || 0;
+    $("#msg").innerHTML = (ok ? "✅ Right! " : "❌ Not quite. ") + esc(cur.why) + (cur.item ? ` <a href="#" id="learn">Learn more</a>` : ` <a href="timeline.html">Open the weather timeline</a>`); $("#nxt").hidden = false; $("#nxt").focus();
+  });
+  $("#msg").addEventListener("click", e => { if (e.target.id === "learn") { e.preventDefault(); MA.detail(cur.item[0], cur.item[1]); } });
+  $("#nxt").onclick = q;
+  $("#modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; streak = 0; $("#st").textContent = 0; $("#be").textContent = best[mode] || 0; document.querySelectorAll("#modes button").forEach(x => x.classList.toggle("on", x === b)); q(); });
+  $("#be").textContent = best[mode] || 0;
+  q(); Promise.all(KS.map(MA.loadKind)).then(() => { KS.forEach(k => P[k] = EDU[k] || []); q(); });
+})();
+</script>
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+</body>
+</html>
