@@ -51,8 +51,12 @@
     return list(k).then(d => d && d[q] ? { s: d[q], full: (d._f || []).indexOf(q) >= 0 } : null);
   }
   /* el: where to write; k: list name; q: Wikidata id (number); url: the Wikipedia article; title: its title; stillOpen(): false once the window shows another entry */
+  // the Wikipedia-style fact box (infobox.js, loaded on first use)
+  let ibp = null;
+  const withInfobox = f => { if (window.INFOBOX) return f(); if (!ibp) ibp = new Promise(ok => { const s = document.createElement("script"); s.src = "infobox.js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }); ibp.then(() => { if (window.INFOBOX) f(); }); };
   function render(el, k, q, url, title, stillOpen) {
     if (!el) return;
+    withInfobox(() => INFOBOX.render(el, q, stillOpen));
     related(el, k, q, stillOpen);
     get(k, q).then(o => o || live(title)).then(o => {
       if (stillOpen && !stillOpen()) return;
