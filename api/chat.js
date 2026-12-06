@@ -2,7 +2,7 @@
 // Needs the ANTHROPIC_API_KEY environment variable, set in the Vercel project settings.
 import Anthropic from "@anthropic-ai/sdk";
 
-const SITE = process.env.SITE_NAME || "World Tech Atlas";
+const SITE = process.env.SITE_NAME || "World Weather Atlas";
 const MAX_MESSAGES = 12;          // conversation turns sent to the model
 const MAX_CHARS = 2000;           // per visitor message
 const MAX_PAGE_CHARS = 6000;      // page text given as context
