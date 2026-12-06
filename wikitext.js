@@ -54,8 +54,16 @@
   // the Wikipedia-style fact box (infobox.js, loaded on first use)
   let ibp = null;
   const withInfobox = f => { if (window.INFOBOX) return f(); if (!ibp) ibp = new Promise(ok => { const s = document.createElement("script"); s.src = "infobox.js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }); ibp.then(() => { if (window.INFOBOX) f(); }); };
+  // keep the window's × in view while the window scrolls (it used to scroll away with long articles)
+  function pinClose(el) {
+    const p = el.closest(".dpanel, .xp-panel"); const b = p && p.querySelector(":scope > .dclose, :scope > .xp-close"); if (!b) return;
+    const place = () => { if (!b.isConnected) return window.removeEventListener("resize", place); const r = p.getBoundingClientRect();
+      Object.assign(b.style, { position: "fixed", top: Math.max(10, r.top + 10) + "px", left: (Math.min(r.right, innerWidth) - 50) + "px", right: "auto", zIndex: 1000 }); };
+    place(); if (!b.dataset.pin) { b.dataset.pin = 1; window.addEventListener("resize", place); }
+  }
   function render(el, k, q, url, title, stillOpen) {
     if (!el) return;
+    pinClose(el);
     withInfobox(() => INFOBOX.render(el, q, stillOpen));
     related(el, k, q, stillOpen);
     get(k, q).then(o => o || live(title)).then(o => {
