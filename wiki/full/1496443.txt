@@ -1,0 +1,38 @@
+Gavin A. Schmidt is a British climatologist, climate modeler and Director of the NASA Goddard Institute for Space Studies (GISS) in New York, and co-founder of the climate science blog RealClimate.
+
+
+== Work ==
+He was educated at The Corsham School, earned a BA (Hons) in mathematics at Jesus College, Oxford (1988), and a PhD in applied mathematics at University College London (1994). Schmidt worked on the variability of the ocean circulation and climate, using general circulation models (GCMs). He has also worked on ways to reconcile paleo-data with models. He helped develop the GISS ocean and coupled GCMs to improve the representation of the present day climate, while investigating their response to climate forcing.
+As of 2024, Schmidt heads NASA's Goddard Institute for Space Studies.  He was named for the director position in June 2014 as its then deputy director, becoming to the third person to hold this post, which had been vacant after the retirement of James E. Hansen. In an interview with Science News, Schmidt said that he wanted to continue the institute's work on climate modeling and to expand its work on climate impacts and astrobiology.
+
+
+=== Research ===
+His main research interest is climate variability, both its internal and the response to climate forcing, investigated via ocean-atmosphere general circulation models. He also uses these to study palaeoclimate by working on methods to compare palaeo-data with model output. Schmidt helps to develop the GISS ocean and coupled GCMs (ModelE). This model has been "isotopically enabled" to carry oxygen-18 tracers, allowing the model to simulate the pattern of δ18O observed in ice cores, cave records and ocean sediments.
+
+
+== Media and outreach ==
+Schmidt has appeared on various occasions in the media, often he is asked about his expertise on climate related study findings, current events or gives lectures. Schmidt worked with the American Museum of Natural History, the College de France, and the New York Academy of Sciences for education and outreach. Schmidt and eight other colleagues founded  in 2004 the RealClimate blog. The blog provides critical commentary on climate science with the scope on outreach to the public and for journalists. Additionally, the blog features frequent guest posts by experts in their field. Articles and commentary have defended scientific research against allegations made about the hockey stick graph. During the 2009-2010 Climatic Research Unit email controversy, he strongly defended the scientists involved, including Michael E. Mann and Phil Jones. Journalist Fred Pearce noted, "Schmidt wrote that the emails merely showed how scientists interact in private", and that "Gravity isn't a useful theory because Newton was a nice man."
+Schmidt was EarthSky Science Communicator of the Year in 2011.
+
+
+== Honors and awards ==
+Schmidt is an elected fellow of both the AAAS (2017) and the AGU (2018) and he was named as one of Scientific American's "Top 50 Research Leaders" of the year for 2004.
+In 2011, the American Geophysical Union awarded Schmidt the inaugural Climate Communications Prize, for his "work on communicating climate-change issues to the public. The award announcement noted his outreach work including co-founding and contributing to the RealClimate blog.
+He was a contributing author of the Fourth Assessment Report of the Intergovernmental Panel on Climate Change (IPCC); the work of the IPCC, including the contributions of many scientists, was recognised by the joint award of the 2007 Nobel Peace Prize.
+In 2018, the University of Bristol awarded Schmidt an honorary Doctor of Science for his "incredibly broad" research expertise coupled with being considered as "one of the world's most effective communicators of climate science, with a passion for accuracy and clarity".
+
+
+== Publications ==
+Schmidt has published over 100 studies in peer-reviewed journals such as Proceedings of the National Academy of Sciences, Science, and Nature, on various climate related topics.
+He is the co-author, with Joshua Wolfe, of Climate Change: Picturing the Science (2009), which has a foreword by Jeffrey D. Sachs. The book combines images of the effects of climate change with scientific explanations.
+His Erdős number is four.
+
+
+=== Selected publications ===
+Lenssen, Nathan J. L., Gavin A. Schmidt, James E. Hansen, Matthew J. Menne, Avraham Persin, Reto Ruedy, and Daniel Zyss (2019). "Improvements in the GISTEMP Uncertainty Model," Journal of Geophysical Research: Atmospheres, 214(12), pp. 6307-6326.
+Schmidt, G. (2010). "Does science progress? Glibert Plass redux" (PDF). American Scientist. 98 (1): 64–5. doi:10.1511/2010.82.58. Archived from the original (PDF) on 2011-10-22.
+Schmidt, G.A.; J. Wolfe (2009). Climate Change: Picturing the Science. W.W. Norton. ISBN 978-0-393-33125-7.
+Benestad, R.E.; G.A. Schmidt (2009). "Solar trends and global warming". J. Geophys. Res. 114 (D14): D14101. Bibcode:2009JGRD..11414101B. doi:10.1029/2008JD011639.
+Jones, P.D., K.R. Briffa, T.J. Osborn, J.M. Lough, T.D. van Ommen, B.M. Vinther, J. Luterbacher, E.R. Wahl, F.W. Zwiers, M.E. Mann, G.A. Schmidt, C.M. Ammann, B.M. Buckley, K.M. Cobb, J. Esper, H. Goosse, N. Graham, E. Jansen, T. Kiefer, C. Kull, M. Küttel, E. Mosley-Thompson, J.T. Overpeck, N. Riedwyl, M. Schulz, A.W. Tudhope, R. Villalba, H. Wanner, E. Wolff, and E. Xoplaki (2009). "High-resolution palaeoclimatology of the last millennium: A review of current status and future prospects" (PDF). The Holocene. 19 (1): 3–49. Bibcode:2009Holoc..19....3J. doi:10.1177/0959683608098952. S2CID 129606908. Archived from the original (PDF) on 2011-10-21.{{cite journal}}:  CS1 maint: multiple names: authors list (link)
+Santer, B.D., P.W. Thorne, L. Haimberger, K.E. Taylor, T.M.L. Wigley, J.R. Lanzante, S. Solomon, M. Free, P.J. Gleckler, P.D. Jones, T.R. Karl, S.A. Klein, C. Mears, D. Nychka, G.A. Schmidt, S.C. Sherwood, and F.J. Wentz (2008). "Consistency of modelled and observed temperature trends in the tropical troposphere" (PDF). Int. J. Climatol. 28 (13): 1703–22. Bibcode:2008IJCli..28.1703S. doi:10.1002/joc.1756. S2CID 14941858. Archived from the original (PDF) on 2011-10-22.{{cite journal}}:  CS1 maint: multiple names: authors list (link)
+Schmidt, G.A., R. Ruedy, J.E. Hansen, I. Aleinov, N. Bell, M. Bauer, S. Bauer, B. Cairns, V. Canuto, Y. Cheng, A. Del Genio, G. Faluvegi, A.D. Friend, T.M. Hall, Y. Hu, M. Kelley, N.Y. Kiang, D. Koch, A.A. Lacis, J. Lerner, K.K. Lo, R.L. Miller, L. Nazarenko, V. Oinas, Ja. Perlwitz, Ju. Perlwitz, D. Rind, A. Romanou, G.L. Russell, Mki. Sato, D.T. Shindell, P.H. Stone, S. Sun, N. Tausnev, D. Thresher, and M.-S. Yao (2006). "Present day atmospheric simulations using GISS ModelE: Comparison to in-situ, satellite and reanalysis data" (PDF). J. Climate. 19 (2): 153–192. Bibcode:2006JCli...19..153S. doi:10.1175/JCLI3612.1. Archived from the original (PDF) on 2011-10-15.{{cite journal}}:  CS1 maint: multiple names: authors list (link)

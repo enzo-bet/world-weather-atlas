@@ -1,0 +1,42 @@
+In atomic physics, Doppler broadening is broadening of spectral lines due to the Doppler effect caused by a distribution of velocities of atoms or molecules. Different velocities of the emitting (or absorbing) particles result in different Doppler shifts, the cumulative effect of which is the emission (absorption) line broadening.
+This resulting line profile is known as a Doppler profile. 
+A particular case is the thermal Doppler broadening due to the thermal motion of the particles. Then, the broadening depends only on the frequency of the spectral line, the mass of the emitting particles, and their temperature, and therefore can be used for inferring the temperature of an emitting (or absorbing) body being spectroscopically investigated.
+
+
+== Derivation (non-relativistic case) ==
+When a particle moves (e.g., due to the thermal motion) towards the observer, the emitted radiation is shifted to a higher frequency. Likewise, when the emitter moves away, the frequency is lowered. In the non-relativistic limit, the Doppler shift is
+
+f=f0(1+vc),
+where f is the observed frequency, f0 is the frequency in the rest frame, v is the velocity of the emitter towards the observer, and c is the speed of light.
+Since there is a distribution of speeds both toward and away from the observer in any volume element of the radiating body, the net effect will be to broaden the observed line. If Pv(v)dv is the fraction of particles with velocity component v to v+dv along a line of sight, then the corresponding distribution of the frequencies is
+
+Pf(f)df=Pv(vf)dvdfdf,
+where vf=c(ff0−1) is the velocity towards the observer corresponding to the shift of the rest frequency f0 to f. Therefore,
+
+We can also express the broadening in terms of the wavelength λ. Since v/c≪1, |f/f0−1|≪1, and so λ−λ0λ0≈−f−f0f0. Therefore,
+
+
+=== Thermal Doppler broadening ===
+In the case of the thermal Doppler broadening, the velocity distribution is given by the Maxwell distribution
+
+Pv(v)dv=m2πkTexp⁡(−mv22kT)dv,
+where m is the mass of the emitting particle, T is the temperature, and k is the Boltzmann constant.
+Then
+
+Pf(f)df=cf0m2πkTexp⁡(−m[c(ff0−1)]22kT)df.
+We can simplify this expression as
+
+Pf(f)df=mc22πkTf02exp⁡(−mc2(f−f0)22kTf02)df,
+which we immediately recognize as a Gaussian profile with the standard deviation
+
+σf=kTmc2f0
+and full width at half maximum (FWHM)
+
+
+== Applications and caveats ==
+In astronomy and plasma physics, the thermal Doppler broadening is one of the explanations for the broadening of spectral lines, and as such gives an indication for the temperature of observed material. Other causes of velocity distributions may exist, though, for example, due to turbulent motion. For a fully developed turbulence, the resulting line profile is generally very difficult to distinguish from the thermal one.
+Another cause could be a large range of macroscopic velocities resulting, e.g., from the receding and approaching portions of a rapidly spinning accretion disk. Finally, there are many other factors that can also broaden the lines. For example, a sufficiently high particle number density may lead to significant Stark broadening.
+Doppler broadening can also be used to determine the velocity distribution of a gas given its absorption spectrum. In particular, this has been used to determine the velocity distribution of interstellar gas clouds.
+
+The thermal motion of atoms broadens the resonance absorption lines (the area under the resonance remains essentially constant); this effect is taken advantage of in nuclear reactors as an inherent safety and stability feature. This broadening reduces the energy self-shielding, allowing a larger number of neutrons to be captured in resonances (the resonance integral grows and the resonance escape probability falls). In low-enriched fuel this increased capture is dominated by fertile nuclei (e.g. uranium-238), so the fuel temperature coefficient is negative and acts immediately as fission heat is deposited in the fuel. The same broadening also contributes in fast reactors, where it forms part of the prompt fuel temperature response.
+Saturated absorption spectroscopy, also known as Doppler-free spectroscopy, can be used to find the true frequency of an atomic transition without cooling a sample down to temperatures at which the Doppler broadening is negligible.

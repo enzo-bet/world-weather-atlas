@@ -1,0 +1,53 @@
+A marine layer is an air mass that develops over the surface of a large body of water, such as an ocean or large lake, in the presence of a temperature inversion. The inversion itself is usually initiated by the cooling effect caused when cold water on the surface of the ocean interacts with a comparatively warm air mass. The marine layer is the lowest layer of the atmosphere over the ocean.
+
+
+== Elements ==
+A marine layer can come in a number of different forms depending on the atmospheric conditions. It may manifest itself as merely a cool, humid air mass without any cloud cover, or it may be accompanied by clouds. In many cases, marine layers can consist of dense fog. Often associated with marine layers are stratus clouds. Stratus clouds can be described as lumpy, uniform clouds that form at low elevations (less than 3000 feet). Ultimately, the marine layer is a medium within which clouds may form under the right conditions; it is not the layers of clouds themselves.
+
+
+== Formation ==
+As air cools in a temperature inversion, the surface air becomes denser than the warmer air above it, and thus becomes trapped below it. The lower layer will also gradually increase its humidity by evaporation of the surface water, as well as by the effect of the cooling itself, since cooler air holds less moisture.  
+Clouds and potentially fog can form within a marine layer when the water-saturated air is cooled and reaches a humidity of 100%, where it will then condense and turn into water droplets. Stratus and stratocumulus can form at the top of a marine layer in the presence of these conditions. A marine layer can often be dispersed by sufficiently strong winds, which essentially blow it away. The sun can also evaporate the marine layer, as it warms air and land which decreases the relative humidity and causes marine layer clouds to evaporate.
+Cold ocean currents and coastal upwellings also have an effect on the formation of the marine layer. The marine layer develops when the air near the ocean surface is cooled from below. In addition, coastal upwellings strengthen the cooling effect. These upwellings bring colder water from deeper in the ocean to the surface which helps to maintain a lower sea-surface temperature. The cooled air becomes more dense and remains near the surface. This contributes to the formation of the layer of cool air over the ocean and coastal areas. This is where the temperature inversion forms as the warm, dry air above the cool air layer separates the two masses. Since the atmosphere is stable, vertical mixing is reduced, so the cool marine layer stays trapped near the surface rather than mixing upward. The ocean continuously cools the air layer above it, allowing the marine layer to be maintained for extended periods of time.
+
+
+== Daily Marine Layer Cycle ==
+Although the marine layer can stick around for several days, it often goes through a daily (diurnal) cycle. This cycle begins at night and into early morning. At this point in the cycle a temperature inversion is formed where cool, moist air is trapped near the surface beneath warmer air. The temperature inversion creates the cloud and fog layer that is transported by onshore wind to coastal plains and valleys. As the day progresses the sun begins to appear, and solar radiation penetrates through the clouds and warms the ground and water surfaces. The heating of the lower surfaces increases atmospheric mixing and raises the cloud base. This causes the marine layer to thin, evaporate, or move towards the coast. As the evening comes the sun begins to set and the ground and water surface begins to cool again with the combination of the lack of solar radiation and the presence of onshore wind. This starts the cycle over again as the surface begins to cool and traps the warmer air above it, creating the temperature inversion.
+
+
+== Notable Examples ==
+
+
+=== United States ===
+The marine layer is most notably found within the Pacific Coast of the United States. Specifically, California and Oregon are commonly associated with having marine layer conditions. This is due to the location of these states relative to the ocean. Cold coastal waters and temperature inversions create optimal conditions for marine layer development.
+Other states or regions in the United States may experience other weather-related phenomena that look similar to a marine layer. These often include phenomena such as fog and low forming clouds. However, these are different than the classic marine layer that is described in this article. The classic marine layer that has been described thoroughly in this article is most characteristic of the west coast of North America. With that being said, in some rare cases they can also form on the coasts of cool lakes, such as the Great Lakes in the United States.
+
+
+==== California ====
+In the case of coastal California, the offshore marine layer is enabled by the cold relative sea surface temperatures of the Northeast Pacific Ocean. California receives this unusually cold water through a process called the California Current, where cool polar water is transported from the Gulf of Alaska to the California coast. This process creates anomalously cool water temperatures given the latitude of California, and causes a strong temperature inversion. Surface waters in coastal California are kept cold through a process called upwelling, which involves cooler, deeper waters rising to the top of a water column. 
+Occasionally the marine layer becomes particularly deep, and the clouds on land can persist all day. This can happen at any time of the year, inspiring colloquialisms such as "May Gray" or "June Gloom". An approaching frontal system or trough can also drive the marine layer onshore.
+
+
+=== South America ===
+
+
+==== Peru and Chile ====
+In the case of coastal South America, areas such as Peru and Chile, the offshore marine layer is enabled by the cold relative sea surface temperatures of the Southeast Pacific Ocean. The Humboldt Current System along with strong coastal upwellings are responsible for formation of the marine layer. The Humboldt Current System and coastal upwelling bring cold water to the ocean surface along the coasts of Peru and Chile. The air above the cold surface water is cooled, helping to create a temperature inversion. This temperature inversion forms the marine boundary layer that is often found on the South American coast in areas such as Peru and Chile.
+
+
+=== Africa ===
+
+
+==== South Africa ====
+For coastal South Africa, the marine layer is enabled by the cold relative sea surface temperatures of the Southeast Atlantic Ocean. The Benguela Current System is a cold eastern-boundary current in the Southeast Atlantic Ocean that creates environmental conditions favorable for marine layer development along the southwestern coast of Africa. The cold waters associated with the Benguela Current System creates conditions that are favorable for marine layer development and persistent cloud formation along the southwestern African coast.
+
+
+=== Australia ===
+
+
+==== Perth and Western Australia ====
+For coastal Australia, including Perth and Western Australia the marine layer is enabled by the cold relative sea surface temperatures of the southeastern Indian Ocean. The West Australian Current System transports cool water along the coast of western Australia creating conditions that may support marine layer development. This helps to create conditions that are favorable for marine layer development.
+
+
+=== Connections Between These Regions ===
+There are many commonalities between these regions that create conditions optimal for marine layer development. Marine layers often form on the west coasts of continents, where upwelling usually occurs, and where there is a relatively warm air mass moving over a cool body of water. Some other common features of these regions that allow for optimal conditions for creation of the marine layer include: influences from cold eastern-boundary ocean currents, often associated with coastal upwellings, frequency creation of temperature inversions, and the often characterization by fog, low stratus clouds, and reduced visibility. The main difference between these regions is the current system that is associated with the optimal conditions for marine layer creation to the western coastlines. The California Coast is associated with the California Current; the South American Coast is associated with the Humboldt Current; the African Coast is associated with the Benguela Current; and the Australian Coast is associated with the West Australian Current.

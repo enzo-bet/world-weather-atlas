@@ -1,0 +1,26 @@
+A gas thermometer is a reference thermometer that measures temperature over a wide range, using the pressure or volume change of a confined gas as its operating mechanism.  
+
+
+== Constant-pressure thermometer ==
+According to Charles's law, the volume of gas is directly proportional to the temperature of that gas, when its pressure and mass are kept constant; that is,
+
+V∝T
+In other words,
+
+VT=k⇒V1T1=V2T2⇒ΔVV1=ΔTT1
+where V is the volume, T is the thermodynamic temperature and k is the constant for the system. The constant k is not a fixed constant across all systems and therefore needs to be found experimentally for a given system through testing with known temperature values.
+This works on the same principle as mercury thermometers. If a change in volume can be measured with one standard known temperature (such as the melting point of water), the second unknown temperature can be determined.
+
+
+== Constant-volume thermometer and absolute zero ==
+The constant-volume gas thermometer works on the basis of the pressure-temperature law: when the volume of a gas is kept constant, its pressure is directly proportional its temperature. 
+
+P∝T
+That is, 
+
+P1T1=P2T2
+The constant volume gas thermometer plays a crucial role in understanding how absolute zero could be discovered long before the advent of cryogenics. 
+Consider a graph of pressure versus temperature made around standard conditions (well above absolute zero) for three different samples of any ideal gas (a, b, c). To the extent that the gas is ideal, the pressure depends linearly on temperature, and the extrapolation to zero pressure occurs at absolute zero. Note that data could have been collected with three different amounts of the same gas, which would have rendered this experiment easy to do in the eighteenth century.
+
+
+== History ==
