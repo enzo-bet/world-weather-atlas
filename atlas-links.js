@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -25,7 +25,8 @@
     games: ["https://world-games-atlas.vercel.app/", "🎮", "World Games Atlas", "Board games, video games, toys, puzzles and players"],
     weather: ["https://world-weather-atlas.vercel.app/", "🌦️", "World Weather Atlas", "Clouds, storms, floods, heat waves and climates"],
     music: ["https://world-music-atlas-psi.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
-    brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"]
+    brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"],
+    trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -115,7 +116,7 @@
     "know:elements": [["money", "metals.html", "Gold and gems", "Precious metals as money"]],
     "know:learn-online": [["media", "index.html", "World Media Atlas", "Famous books, films and documentaries"]],
     "know:globe": [["money", "globe.html", "Currency globe", "The money of every country on a globe"], ["cars", "globe.html", "Car globe", "The car makes of every country on a globe"]],
-    "arch:index": [["know", "globe.html", "World explorer", "Click any country for its facts, history and people"], ["cars", "roadtrips.html", "Famous road trips", "Drive past the great buildings"], ["know", "timeline.html", "History timeline", "What else happened when they were built"]],
+    "arch:index": [["know", "globe.html", "World explorer", "Click any country for its facts, history and people"], ["cars", "roadtrips.html", "Famous road trips", "Drive past the great buildings"], ["know", "timeline.html", "History timeline", "What else happened when they were built"], ["trades", "index.html", "World Trades Atlas", "The trades, tools and materials that build buildings"]],
     "arch:map": [["know", "globe.html", "World explorer", "Every country on a spinning globe"], ["cars", "roadtrips.html", "Famous road trips", "Routes past the great buildings"]],
     "arch:skyline": [["know", K("law"), "Laws of physics", "The forces that tall buildings must resist"], ["know", K("unit"), "Units of measurement", "Metres, feet and more"]],
     "arch:timeline": [["know", "timeline.html", "History timeline", "Empires, wars and ideas, century by century"]],
@@ -261,7 +262,7 @@
     "tech:chip": [["storage", K("memory"), "Memory and chips", "More chips on the storage atlas"], ["geo", K("mineral"), "Minerals", "Silicon and the minerals in electronics"]],
     "tech:software": [["storage", K("db"), "Databases", "Where software keeps its data"], ["media", K("website"), "Websites", "Famous websites"]],
     "tech:online": [["media", K("website"), "Websites and apps", "More websites on the media atlas"], ["media", K("youtuber"), "YouTubers", "Stars of online video"]],
-    "tech:invention": [["history", K("period"), "Historical periods", "The ages these inventions shaped"], ["cars", "history.html", "History of the car", "One invention that changed everything"]],
+    "tech:invention": [["history", K("period"), "Historical periods", "The ages these inventions shaped"], ["cars", "history.html", "History of the car", "One invention that changed everything"], ["trades", K("powertool"), "Power tools (trades atlas)", "Drills, saws and machine tools"]],
     "tech:inventor": [["know", K("scientist"), "Scientists", "Scientists in every field"], ["history", K("explorer"), "Explorers", "Other pioneers"]],
     "tech:timeline": [["history", "timeline.html", "History timeline", "What else happened in those years"], ["cars", "history.html", "Car history", "Cars through the decades"]],    "fashion:index": [["brands", "index.html", "World Brands Atlas", "More famous brands and shops"], ["history", K("period"), "Historical periods", "What people wore through history"], ["music", K("genre"), "Music genres", "The sounds behind the styles"]],
     "fashion:house": [["brands", K("brand"), "Famous brands", "Brands beyond fashion"], ["brands", K("founder"), "Founders", "The people who built big brands"]],
@@ -291,7 +292,12 @@
     "brands:food": [["food", K("drink"), "Coffee, tea and soft drinks", "What the drinks brands sell"], ["food", K("alcohol"), "Wine, beer and spirits", "More about beer and drinks"]],
     "brands:company": [["tech", K("company"), "Tech companies", "The biggest tech firms"], ["money", "index.html", "World Money Atlas", "Money, gold and finance"]],
     "brands:airline": [["cars", "index.html", "World Car Atlas", "Planes, trains and every vehicle"]],
-    "brands:founder": [["tech", K("inventor"), "Inventors", "Inventors who started companies"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "brands:founder": [["tech", K("inventor"), "Inventors", "Inventors who started companies"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]],
+    "trades:index": [["arch", "index.html", "World Architecture Atlas", "The buildings these trades put up"], ["tech", K("invention"), "Inventions", "More inventions that changed how we work"], ["geo", K("rock"), "Rocks", "The stone that masons cut"]],
+    "trades:wood": [["plant", K("conifer"), "Conifers", "Pine, spruce, fir and other softwood trees"], ["plant", K("forest"), "Forests", "Where timber grows"]],
+    "trades:material": [["geo", K("rock"), "Rocks", "Stone, sand and the minerals in cement"], ["arch", K("style"), "Architectural styles", "What builders made with these materials"]],
+    "trades:maker": [["arch", K("architect"), "Architects", "The people who designed what craftspeople built"]],
+    "trades:electrical": [["tech", K("invention"), "Inventions", "Electricity and the inventions around it"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";

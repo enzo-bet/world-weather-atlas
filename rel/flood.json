@@ -39,7 +39,7 @@
 "3005548":[["know","river",1471,"Seine",1],["know","country",142,"France",1]],
 "118433941":[["know","city",6662,"Cesena",1],["know","city",13367,"Forlì",1],["know","city",52981,"Faenza",1],["know","city",13364,"Ravenna",1],["know","city",13369,"Rimini",1],["know","country",38,"Italy",1]],
 "13415210":[["know","river",1644,"Elbe",1],["know","river",1653,"Danube",1],["know","country",213,"Czech Republic",1],["know","country",40,"Austria",1],["know","country",214,"Slovakia",1],["know","country",36,"Poland",1],["know","country",28,"Hungary",1]],
-"524797":[["know","sea",1693,"North Sea",1],["know","city",26421,"Dordrecht",1],["know","tool",4243098,"Hook",1],["know","country",28,"Hungary",1]],
+"524797":[["know","sea",1693,"North Sea",1],["know","city",26421,"Dordrecht",1],["know","tool",4243098,"Hook",1],["trades","fastener",4243098,"Hook",1],["know","country",28,"Hungary",1]],
 "15276827":[["know","sea",1693,"North Sea",1]],
 "1147270":[["know","river",1497,"Mississippi River",1],["geo","geologist",35236,"Herbert Hoover",2],["politics","politician",35236,"Herbert Hoover",2],["media","writer",35236,"Herbert Hoover",2],["media","tv",2277928,"When the Levees Broke",2]],
 "36687031":[["know","city",3780,"Freetown",1],["know","country",1044,"Sierra Leone",1]],
