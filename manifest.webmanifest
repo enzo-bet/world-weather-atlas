@@ -1,0 +1,19 @@
+{
+  "name": "World Weather Atlas",
+  "short_name": "Weather Atlas",
+  "description": "A free guide to weather: clouds, winds, rainbows and sky phenomena, climate zones, weather instruments, famous hurricanes, typhoons, tornadoes, blizzards, floods, heat waves and droughts, meteorologists and climate scientists.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0e0d16",
+  "theme_color": "#0e0d16",
+  "categories": ["education", "books", "reference"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
