@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -32,7 +32,8 @@
     vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"],
     comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"],
     film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"],
-    tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"]
+    tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"],
+    book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
