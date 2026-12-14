@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -27,7 +27,8 @@
     music: ["https://world-music-atlas-psi.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
     brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"],
     trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"],
-    pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"]
+    pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"],
+    mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -210,7 +211,7 @@
     "myth:occultist": [["know", K("scientist"), "Scientists", "Chemistry grew out of alchemy"], ["geo", K("mineral"), "Minerals", "The stones alchemists studied"]],    "card:index": [["media", K("videogame"), "Video games", "Including digital card games"], ["myth", "zodiac.html", "Zodiac signs", "Tarot's cousin in fortune-telling"], ["money", "index.html#catalogue", "Money", "Banknotes and coins of every country"]],
     "card:game": [["media", K("videogame"), "Video games", "Card games went digital"], ["know", K("country"), "Countries", "Where each card game comes from"]],
     "card:deck": [["myth", K("divination"), "Divination and magic", "Tarot reading and other fortune-telling"], ["media", K("tabletop"), "Tabletop games", "Board games and other games played at the table"]],
-    "card:tcg": [["pokemon", "index.html", "World Pokémon Card Atlas", "Every English Pokémon card, set and artist"], ["media", K("tabletop"), "Tabletop games", "Board games and role-playing games"], ["media", K("character"), "Fictional characters", "The characters printed on the cards"], ["myth", K("race"), "Fantasy races", "Elves, dragons and the beings of fantasy"]],
+    "card:tcg": [["mtg", "index.html", "World Magic Card Atlas", "Every Magic: The Gathering card, with strategy guides"], ["pokemon", "index.html", "World Pokémon Card Atlas", "Every English Pokémon card, set and artist"], ["media", K("tabletop"), "Tabletop games", "Board games and role-playing games"], ["media", K("character"), "Fictional characters", "The characters printed on the cards"], ["myth", K("race"), "Fantasy races", "Elves, dragons and the beings of fantasy"]],
     "card:famous": [["money", "index.html#catalogue", "Money", "Another great thing to collect"], ["know", K("sport"), "Sports", "The sports behind the cards"]],
     "card:poker": [["money", "finance.html", "Finance", "Odds, risk and money"], ["know", K("scientist"), "Scientists", "Mathematicians of chance"]],
     "card:bridge": [["know", K("country"), "Countries", "Where the champions come from"]],
@@ -299,7 +300,12 @@
     "trades:material": [["geo", K("rock"), "Rocks", "Stone, sand and the minerals in cement"], ["arch", K("style"), "Architectural styles", "What builders made with these materials"]],
     "trades:maker": [["arch", K("architect"), "Architects", "The people who designed what craftspeople built"]],
     "trades:electrical": [["tech", K("invention"), "Inventions", "Electricity and the inventions around it"]],
-    "pokemon:index": [["card", K("tcg"), "Trading card games", "Magic, Yu-Gi-Oh! and the other trading card games"], ["games", K("videogame"), "Video games", "Where the Pokémon came from"], ["money", "index.html#catalogue", "World Money Atlas", "Coins and banknotes, another great thing to collect"]],
+    "mtg:index": [["pokemon", "index.html", "World Pokémon Card Atlas", "Every English Pokémon card, set and artist"], ["card", K("tcg"), "Trading card games", "Yu-Gi-Oh!, Pokémon and the other trading card games"], ["myth", K("race"), "Fantasy races", "Elves, goblins, dragons and the beings on the cards"], ["games", K("board"), "Board games", "More games to play at the table"]],
+    "mtg:strategy": [["card", K("tcg"), "Trading card games", "Other games to apply these skills to"], ["games", K("board"), "Board games", "Strategy at the table"], ["games", K("chess"), "Chess", "Another great game of strategy"]],
+    "mtg:commander": [["myth", K("creature"), "Legendary creatures", "The myths behind many commanders"], ["myth", K("race"), "Fantasy races", "Elves, goblins, dragons and more"]],
+    "mtg:set": [["card", K("set"), "Card sets of other games", "Sets and expansions from other card games"], ["pokemon", K("set"), "Pokémon card sets", "Every Pokémon TCG expansion"]],
+    "mtg:artist": [["pokemon", K("artist"), "Pokémon card artists", "The illustrators of the Pokémon cards"], ["card", K("designer"), "Card and board game designers", "The people who invent the games"]],
+    "pokemon:index": [["mtg", "index.html", "World Magic Card Atlas", "Every Magic card, commander and set"], ["card", K("tcg"), "Trading card games", "Magic, Yu-Gi-Oh! and the other trading card games"], ["games", K("videogame"), "Video games", "Where the Pokémon came from"], ["money", "index.html#catalogue", "World Money Atlas", "Coins and banknotes, another great thing to collect"]],
     "pokemon:set": [["card", K("set"), "Card sets of other games", "Sets and expansions from other card games"], ["card", K("tournament"), "Card game tournaments", "Including the Pokémon World Championships"]],
     "pokemon:artist": [["card", K("designer"), "Card and board game designers", "The people who invent the games"]],
     "pokemon:species": [["games", K("character"), "Video game characters", "Pikachu and other famous characters"], ["animal", "index.html", "World Animal Atlas", "The real animals many Pokémon are based on"]]
