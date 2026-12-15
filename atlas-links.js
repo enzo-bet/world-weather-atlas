@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason|weld|space|mineral|art|transport|travel|holiday|relig" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason|weld|space|mineral|art|transport|travel|holiday|relig|invent" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -50,7 +50,8 @@
     transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"],
     travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"],
     holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"],
-    relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"]
+    relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"],
+    invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
