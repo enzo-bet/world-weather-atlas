@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason|weld|space|mineral|art|transport|travel|holiday|relig|invent|math|disaster" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason|weld|space|mineral|art|transport|travel|holiday|relig|invent|math|disaster|toy" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -53,7 +53,8 @@
     relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"],
     invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"],
     math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"],
-    disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"]
+    disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"],
+    toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
