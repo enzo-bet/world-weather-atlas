@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -41,7 +41,8 @@
     atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"],
     plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"],
     woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"],
-    electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"]
+    electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"],
+    mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
