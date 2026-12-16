@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare · World Weather Atlas</title>
+<meta name="description" content="Compare any two entries in the World Weather Atlas side by side: year, country, facts and fame.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+</head>
+<body data-page="compare">
+<main>
+  <section class="hero"><p class="kicker">Side by side</p><h1>Compare <span class="grad">two</span></h1><p class="lead">Pick any two entries in the atlas and see their facts side by side.</p></section>
+  <div class="cmp-pick"><div class="cmp-in"><input type="search" id="ca" placeholder="First: type a name…" autocomplete="off" aria-label="First entry"><div class="cmp-sug" id="sa"></div></div><button type="button" class="btn" id="cswap" title="Swap">⇄</button><div class="cmp-in"><input type="search" id="cb" placeholder="Second: type a name…" autocomplete="off" aria-label="Second entry"><div class="cmp-sug" id="sb"></div></div><button type="button" class="btn" id="crand">🎲 Random pair</button></div>
+  <div id="cout"></div>
+</main>
+<style>
+.cmp-pick { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 18px; } .cmp-in { position: relative; flex: 1 1 240px; }
+.cmp-in input { width: 100%; box-sizing: border-box; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; font: 15px var(--sans); }
+.cmp-sug { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; } .cmp-sug:empty { display: none; }
+.cmp-sug button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text); padding: 8px 12px; font: 14px var(--sans); cursor: pointer; } .cmp-sug button:hover, .cmp-sug button:focus { background: var(--border-soft, rgba(255,255,255,.06)); } .cmp-sug small { color: var(--muted); }
+.cmp-t { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp-t th, .cmp-t td { border-bottom: 1px solid var(--border-soft, rgba(255,255,255,.08)); padding: 10px 8px; vertical-align: top; text-align: left; font-size: 14.5px; }
+.cmp-t th { width: 22%; color: var(--muted); font-weight: 600; } .cmp-t .cimg { width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; } .cmp-t h2 { margin: 6px 0 0; font-size: 20px; cursor: pointer; } .cmp-t .cwin { color: var(--accent, #f2c879); font-weight: 700; }
+@media (max-width: 600px) { .cmp-t th { width: 26%; font-size: 12.5px; } .cmp-t td { font-size: 13.5px; } }
+</style>
+
+<script src="weatherart.js"></script>
+<script src="wikitext.js"></script>
+<script src="data-index.js"></script>
+<script src="data-search.js"></script>
+<script src="common.js"></script>
+<script src="extras.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc } = MA, $ = s => document.querySelector(s), T = typeof EDU_TYPES !== "undefined" ? EDU_TYPES : {};
+  const S = window.EDU_SEARCH || {}; const ALL = []; Object.keys(S).forEach(k => KINDS[k] && S[k].forEach(r => ALL.push([k, r])));
+  const sel = { a: null, b: null };
+  function sug(inp, box, slot) {
+    inp.addEventListener("input", () => { const q = inp.value.trim().toLowerCase(); if (q.length < 2) { box.innerHTML = ""; return; }
+      const hit = ALL.filter(([, r]) => r[0].toLowerCase().includes(q)).sort((a, b) => (a[1][0].toLowerCase().startsWith(q) ? 0 : 1) - (b[1][0].toLowerCase().startsWith(q) ? 0 : 1) || b[1][3] - a[1][3]).slice(0, 8);
+      box.innerHTML = hit.map(([k, r]) => `<button type="button" data-k="${k}" data-qq="${r[1]}">${KINDS[k][1]} ${esc(r[0])} <small>${esc(T[k] ? T[k].n : KINDS[k][0])}${r[2] ? " · " + MA.yearTxt(r[2]) : ""}</small></button>`).join(""); });
+    box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation(); box.innerHTML = ""; set(slot, b.dataset.k, +b.dataset.qq); });
+    document.addEventListener("click", e => { if (!box.contains(e.target) && e.target !== inp) box.innerHTML = ""; });
+  }
+  async function set(slot, k, q) { await MA.loadKind(k); const x = (EDU[k] || []).find(r => r[1] === q); if (!x) return; sel[slot] = { k, x }; $("#c" + slot).value = MA.nm ? MA.nm(x) : x[0]; render(); }
+  function cell(v) { return v ? esc(String(v)).split("|").slice(0, 4).join(", ") : "<span class='muted'>–</span>"; }
+  function render() {
+    const { a, b } = sel; history.replaceState(null, "", "?" + ["a", "b"].filter(s => sel[s]).map(s => `${s}=${sel[s].k}:${sel[s].x[1]}`).join("&"));
+    if (!a && !b) { $("#cout").innerHTML = ""; return; }
+    const P = [a, b];
+    const pic = s => s && s.x[3] ? `<img class="cimg" src="${MA.commons(s.x[3], 480)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    const rows = [["", s => s ? `${pic(s)}<h2 data-k="${s.k}" data-q="${s.x[1]}">${esc(MA.nm ? MA.nm(s.x) : s.x[0])}</h2>` : "<span class='muted'>Pick an entry</span>"],
+      ["Kind", s => s ? `${KINDS[s.k][1]} ${esc(T[s.k] ? T[s.k].n : KINDS[s.k][0])}` : ""],
+      ["Year", s => s && s.x[2] ? (T[s.k] && T[s.k].person ? "Born " : "") + MA.yearTxt(s.x[2]) : "", "y"],
+      ["Country", s => s ? cell(s.x[8]) : ""], ["Field", s => s ? cell(s.x[9]) : ""]];
+    const labels = []; P.forEach(s => s && (T[s.k] && T[s.k].f || []).forEach((f, i) => { if (!labels.includes(f)) labels.push(f); }));
+    labels.forEach(f => rows.push([f, s => { if (!s) return ""; const i = (T[s.k] && T[s.k].f || []).indexOf(f); return i < 0 ? "<span class='muted'>–</span>" : cell(s.x[10 + i]); }]));
+    const numLab = P.map(s => s && MA.NUM[s.k] && s.x[7] ? MA.NUM[s.k][0] : "").find(Boolean); if (numLab) rows.push([numLab, s => s && MA.NUM[s.k] && s.x[7] ? MA.numTxt(s.k, s.x[7]) : "<span class='muted'>–</span>", "n"]);
+    rows.push(["Fame", s => s ? `Wikipedia in <b>${s.x[5]}</b> languages` : "", "f"]);
+    const win = (t, s, o) => { if (!s || !o) return ""; if (t === "f") return s.x[5] > o.x[5] ? " cwin" : ""; if (t === "y" && s.x[2] && o.x[2]) return s.x[2] < o.x[2] ? " cwin" : ""; if (t === "n" && s.k === o.k) return (s.x[7] || 0) > (o.x[7] || 0) ? " cwin" : ""; return ""; };
+    $("#cout").innerHTML = `<table class="cmp-t"><tbody>${rows.map(([l, f, t]) => { const va = f(a), vb = f(b); if (l && !va && !vb) return ""; return `<tr><th>${esc(l)}</th><td class="${win(t, a, b)}">${va || "<span class='muted'>–</span>"}</td><td class="${win(t, b, a)}">${vb || "<span class='muted'>–</span>"}</td></tr>`; }).join("")}</tbody></table><p class="muted" style="font-size:12.5px">Highlighted: older, bigger or better known. Click a name to open its full card.</p>`;
+  }
+  sug($("#ca"), $("#sa"), "a"); sug($("#cb"), $("#sb"), "b");
+  $("#cswap").onclick = () => { [sel.a, sel.b] = [sel.b, sel.a]; $("#ca").value = sel.a ? sel.a.x[0] : ""; $("#cb").value = sel.b ? sel.b.x[0] : ""; render(); };
+  $("#crand").onclick = async () => { const ks = Object.keys(S).filter(k => KINDS[k] && S[k].length > 1); const k = sel.a ? sel.a.k : ks[Math.floor(Math.random() * ks.length)]; const L = S[k].slice(0, 300); const r1 = L[Math.floor(Math.random() * L.length)]; let r2; do { r2 = L[Math.floor(Math.random() * L.length)]; } while (r2 === r1 && L.length > 1);
+    if (!sel.a) await set("a", k, r1[1]); await set("b", k, r2[1]); };
+  const u = new URLSearchParams(location.search); (async () => { for (const s of ["a", "b"]) { const v = u.get(s); if (v && v.includes(":")) { const [k, q] = v.split(":"); if (KINDS[k]) await set(s, k, +q); } } })();
+})();
+</script>
+
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="R_kgDOWIUftQ" data-category="General" data-category-id="DIC_kwDOWIUftc4DMwwu" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+<script src="/mobile.js" defer></script>
+</body>
+</html>
