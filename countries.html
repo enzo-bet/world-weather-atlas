@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By country · World Weather Atlas</title>
+<meta name="description" content="Explore the World Weather Atlas by country: a clickable world map and a list of every country, with everything in the atlas from each one.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+</head>
+<body data-page="countries">
+<main>
+  <section class="hero">
+    <p class="kicker">Explore</p>
+    <h1>By <span class="grad">country</span></h1>
+    <p class="lead" id="clead">Click a country on the map or in the list to see everything in the atlas from there.</p>
+  </section>
+  <div class="mp-tools"><input type="search" id="cq" placeholder="Find a country…" aria-label="Find a country" list="clist"><datalist id="clist"></datalist><button type="button" class="btn" id="creset">Reset view</button></div>
+  <div class="mp-wrap" id="cwrap"><svg id="cmap" role="img" aria-label="World map coloured by how many entries come from each country"></svg><div class="gx-tip" id="ctip" hidden></div><div class="mp-count" id="ccount">Loading the map…</div></div>
+  <div class="cn-legend"><span>Fewer</span><i id="cgrad"></i><span>More</span></div>
+  <section id="cres" class="cn-res" hidden><h2 id="ctitle"></h2><div class="mp-kinds" id="ckinds"></div><div class="grid" id="cgrid"></div><p style="text-align:center"><button type="button" class="btn" id="cmore" hidden>Show more</button></p></section>
+  <h2 style="margin-top:28px">All countries and regions</h2>
+  <div class="cn-list" id="call"></div>
+  <p class="muted" style="font-size:12.5px;margin-top:14px">Countries come from Wikidata (country of origin, country or citizenship). Former countries are coloured on the map as the country that took their place when there is one clear successor; others, such as the Soviet Union or Yugoslavia, appear only in the list. Borders from Natural Earth (via world-atlas) are simplified and take no position on disputed territories.</p>
+</main>
+<style>
+.cn-legend { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-size: 12px; color: var(--muted); margin: 8px 4px 0; }
+.cn-legend i { width: 140px; height: 8px; border-radius: 4px; display: inline-block; }
+.cn-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.cn-list button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 11px; font: 600 12.5px var(--sans); cursor: pointer; }
+.cn-list button small { color: var(--muted); margin-left: 4px; } .cn-list button.on { border-color: var(--accent, #f2c879); }
+.cn-res { margin-top: 26px; scroll-margin-top: 80px; }
+#cmap { display: block; width: 100%; } #cmap path.c { cursor: pointer; stroke: rgba(255,255,255,.14); stroke-width: .5; } #cmap path.c:hover, #cmap path.c.sel { stroke: #fff; stroke-width: 1.4; }
+</style>
+
+<script src="weatherart.js"></script>
+<script src="wikitext.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc } = MA, $ = s => document.querySelector(s);
+  const T0 = typeof EDU_TYPES !== "undefined" ? EDU_TYPES : {};
+  const KS = Object.keys(T0).filter(k => T0[k].count && KINDS[k]);
+  // Wikidata names -> Natural Earth names
+  const ALIAS = { "United States": "United States of America", "USA": "United States of America", "People's Republic of China": "China", "Republic of China": "Taiwan", "Kingdom of the Netherlands": "Netherlands", "Kingdom of Denmark": "Denmark", "Czech Republic": "Czechia", "Democratic Republic of the Congo": "Dem. Rep. Congo", "Republic of the Congo": "Congo", "Central African Republic": "Central African Rep.", "South Sudan": "S. Sudan", "Bosnia and Herzegovina": "Bosnia and Herz.", "Dominican Republic": "Dominican Rep.", "Ivory Coast": "Côte d'Ivoire", "Eswatini": "eSwatini", "Swaziland": "eSwatini", "North Macedonia": "Macedonia", "Equatorial Guinea": "Eq. Guinea", "Solomon Islands": "Solomon Is.", "Western Sahara": "W. Sahara", "Falkland Islands": "Falkland Is.", "State of Palestine": "Palestine", "Republic of Ireland": "Ireland", "The Gambia": "Gambia", "The Bahamas": "Bahamas", "East Timor": "Timor-Leste", "Türkiye": "Turkey", "Northern Cyprus": "N. Cyprus", "England": "United Kingdom", "Scotland": "United Kingdom", "Wales": "United Kingdom", "Northern Ireland": "United Kingdom", "Great Britain": "United Kingdom", "Kingdom of Great Britain": "United Kingdom", "United Kingdom of Great Britain and Ireland": "United Kingdom", "Russian Federation": "Russia", "Russian Empire": "Russia", "Federated States of Micronesia": "Micronesia", "French Southern and Antarctic Lands": "Fr. S. Antarctic Lands", "Myanmar (Burma)": "Myanmar", "Burma": "Myanmar", "Republic of Korea": "South Korea", "Korea": "South Korea", "Vatican City": "Italy", "Hong Kong": "China", "Macau": "China", "Tibet": "China", "Mainland China": "China", "Holland": "Netherlands", "Cabo Verde": "Cape Verde", "Kingdom of Italy": "Italy", "Empire of Japan": "Japan", "British Raj": "India", "Dominion of India": "India", "West Germany": "Germany", "East Germany": "Germany", "Weimar Republic": "Germany", "German Reich": "Germany", "German Empire": "Germany", "Nazi Germany": "Germany", "Kingdom of Prussia": "Germany", "Second Polish Republic": "Poland", "Polish People's Republic": "Poland", "Kingdom of Romania": "Romania", "Kingdom of Egypt": "Egypt", "Republic of Egypt": "Egypt", "Pahlavi Iran": "Iran", "Qing dynasty": "China", "British Hong Kong": "China", "Grand Duchy of Finland": "Finland", "Ottoman Empire": "Turkey", "Russian Republic": "Russia", "Russian Soviet Federative Socialist Republic": "Russia", "Kingdom of Hungary": "Hungary", "Kingdom of Greece": "Greece", "Kingdom of Bulgaria": "Bulgaria", "Kingdom of Serbia": "Serbia", "Serbia and Montenegro": "Serbia", "Federal Republic of Yugoslavia": "Serbia", "Spanish Empire": "Spain", "Francoist Spain": "Spain", "Kingdom of France": "France", "French Third Republic": "France", "Joseon": "South Korea", "Korean Empire": "South Korea", "Kingdom of Portugal": "Portugal", "Persia": "Iran" };
+  const NORM = { "Weimarer Republik": "Weimar Republic", "Deutsches Reich": "German Reich", "Deutsches Kaiserreich": "German Empire", "Dai-Nippon Teikoku": "Empire of Japan", "Socijalistička Federativna Republika Jugoslavija": "Socialist Federal Republic of Yugoslavia", "Kraljevina Jugoslavija": "Kingdom of Yugoslavia", "Polska Rzeczpospolita Ludowa": "Polish People's Republic", "Königreich Preußen": "Kingdom of Prussia", "Regatul României": "Kingdom of Romania", "Suomen suuriruhtinaskunta": "Grand Duchy of Finland", "Russian Socialist Federative Soviet Republic": "Russian Soviet Federative Socialist Republic" }, SKIP = new Set(["statelessness", "unknown", "no value"]);
+  const byRaw = new Map(); let total = 0;
+  const canon = n => ALIAS[n] || n;
+  let feats = [], sel = null, shown = 60, cur = [], kf = null;
+  const svg = d3.select("#cmap"), wrap = $("#cwrap"), tip = $("#ctip"), g = svg.append("g");
+  const proj = d3.geoNaturalEarth1(), path = d3.geoPath(proj);
+  const zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", e => g.attr("transform", e.transform)); svg.call(zoom);
+  const accent = KINDS[KS[0]] ? KINDS[KS[0]][2] : "#f2c879";
+  let color = () => "#2a2a33";
+  function counts() { const c = new Map(); byRaw.forEach((l, raw) => { const n = canon(raw); c.set(n, (c.get(n) || 0) + l.length); }); return c; }
+  function draw() {
+    const W = wrap.clientWidth, H = Math.max(320, Math.min(W * .52, 620)); svg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    proj.fitExtent([[6, 6], [W - 6, H - 6]], { type: "Sphere" });
+    const c = counts(), max = Math.max(1, ...c.values()), sc = d3.scaleLog().domain([1, max]).range([.12, 1]);
+    color = n => { const v = c.get(n); return v ? d3.interpolateRgb("#3a3646", accent)(sc(v)) : "#24222c"; };
+    $("#cgrad").style.background = `linear-gradient(90deg, ${d3.interpolateRgb("#3a3646", accent)(.12)}, ${accent})`;
+    g.selectAll("path.s").data([{ type: "Sphere" }]).join("path").attr("class", "s").attr("d", path).attr("fill", "#141821");
+    g.selectAll("path.c").data(feats).join("path").attr("class", d => "c" + (sel && canon(sel) === d.properties.name ? " sel" : "")).attr("d", path).attr("fill", d => color(d.properties.name))
+      .on("mousemove", (e, d) => { const b = wrap.getBoundingClientRect(); tip.hidden = false; tip.style.left = Math.min(e.clientX - b.left + 14, b.width - 200) + "px"; tip.style.top = e.clientY - b.top + 12 + "px"; tip.innerHTML = `<b>${esc(d.properties.name)}</b><br>${(c.get(d.properties.name) || 0).toLocaleString("en")} entries`; })
+      .on("mouseleave", () => { tip.hidden = true; })
+      .on("click", (e, d) => pick(d.properties.name, true));
+  }
+  function listUi() {
+    const rows = [...byRaw.entries()].map(([n, l]) => [n, l.length]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    $("#call").innerHTML = rows.map(([n, v]) => `<button type="button" data-c="${esc(n)}" class="${sel === n ? "on" : ""}">${esc(n)}<small>${v.toLocaleString("en")}</small></button>`).join("");
+    $("#clist").innerHTML = rows.map(([n]) => `<option value="${esc(n)}">`).join("");
+    $("#ccount").textContent = `${rows.length.toLocaleString("en")} countries and regions · ${total.toLocaleString("en")} entries with a country`;
+  }
+  function entriesFor(name) { // name is either a raw Wikidata name or a map name
+    const out = new Map(); byRaw.forEach((l, raw) => { if (raw === name || canon(raw) === name) l.forEach(e => out.set(e[0] + ":" + e[1][1], e)); });
+    return [...out.values()].sort((a, b) => (b[1][5] || 0) - (a[1][5] || 0));
+  }
+  function pick(name, fromMap) {
+    sel = name; kf = null; shown = 60; cur = entriesFor(name);
+    if (!cur.length) { $("#cres").hidden = false; $("#ctitle").textContent = name; $("#ckinds").innerHTML = ""; $("#cgrid").innerHTML = `<p class="muted">Nothing in the atlas is linked to ${esc(name)} yet.</p>`; $("#cmore").hidden = true; return; }
+    history.replaceState(null, "", "?c=" + encodeURIComponent(name));
+    g.selectAll("path.c").classed("sel", d => d.properties.name === canon(name));
+    listUi(); results(); if (fromMap || true) $("#cres").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function results() {
+    const ks = [...new Set(cur.map(e => e[0]))];
+    $("#cres").hidden = false; $("#ctitle").textContent = `${sel}: ${cur.length.toLocaleString("en")} entries`;
+    $("#ckinds").innerHTML = ks.length > 1 ? ks.map(k => `<button type="button" data-kf="${k}" class="${kf === k ? "on" : ""}" style="--c:${KINDS[k][2]}"><i></i>${KINDS[k][1]} ${esc(KINDS[k][0])} <small>${cur.filter(e => e[0] === k).length}</small></button>`).join("") : "";
+    const L = kf ? cur.filter(e => e[0] === kf) : cur;
+    $("#cgrid").innerHTML = L.slice(0, shown).map((e, i) => MA.card(e[0], e[1], i + 1)).join("");
+    $("#cmore").hidden = L.length <= shown;
+  }
+  $("#ckinds").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kf = kf === b.dataset.kf ? null : b.dataset.kf; shown = 60; results(); });
+  $("#cmore").onclick = () => { shown += 60; results(); };
+  $("#call").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) pick(b.dataset.c); });
+  $("#cq").addEventListener("change", e => { const q = e.target.value.trim().toLowerCase(); if (!q) return; const n = [...byRaw.keys()].find(n => n.toLowerCase() === q) || [...byRaw.keys()].find(n => n.toLowerCase().includes(q)); if (n) pick(n); });
+  $("#creset").onclick = () => svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+  window.addEventListener("resize", () => feats.length && draw());
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(r => r.json()).then(t => { feats = topojson.feature(t, t.objects.countries).features.filter(f => f.properties.name !== "Antarctica"); draw(); });
+  (async () => {
+    for (const k of KS) { await MA.loadKind(k);
+      (EDU[k] || []).forEach(x => { const c = x[8]; if (!c || typeof c !== "string") return; total++; c.split("|").slice(0, 3).forEach(n => { n = n.trim(); n = NORM[n] || n; if (!n || SKIP.has(n)) return; if (!byRaw.has(n)) byRaw.set(n, []); byRaw.get(n).push([k, x]); }); });
+      listUi(); if (feats.length) draw(); }
+    const want = new URLSearchParams(location.search).get("c"); if (want) pick(want);
+  })();
+})();
+</script>
+
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="R_kgDOWIUftQ" data-category="General" data-category-id="DIC_kwDOWIUftc4DMwwu" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+<script src="/mobile.js" defer></script>
+</body>
+</html>
