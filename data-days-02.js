@@ -1,0 +1,28 @@
+// Exact dates from Wikidata (CC0) for the atlas entries, month 02: [kind, Wikidata id, year, what happened]
+(window.DAYS = window.DAYS || {})["02"] = {
+"0201": [["flood",504934,1953,"ended"],["meteorologist",114385,1873,"died"],["meteorologist",1284564,1797,"died"]],
+"0202": [["flood",506904,1825,"began"],["meteorologist",66631,1309,"born"]],
+"0203": [["climatologist",441099,1890,"died"],["cyclone",245547,2011,"ended"],["cyclone",138263634,2026,"began"],["meteorologist",441099,1890,"died"],["meteorologist",26399689,1993,"died"],["meteorologist",96665,1923,"died"],["tornado",4575042,1972,"began"],["winter",4575042,1972,"began"]],
+"0204": [["cyclone",116784559,2023,"began"],["tornado",84712796,2020,"founded"]],
+"0205": [["flood",506904,1825,"ended"],["flood",118316106,2023,"began"],["meteorologist",315967,1934,"died"],["meteorologist",1387374,1744,"born"]],
+"0206": [["cyclone",116761981,2023,"began"],["cyclone",138100506,2026,"began"],["meteorologist",96665,1848,"born"]],
+"0207": [["cyclone",138263634,2026,"ended"],["flood",105358710,2021,"happened"],["meteorologist",1229851,1903,"died"],["meteorologist",79009,1930,"died"],["tornado",4346140,2013,"began"],["winter",4346140,2013,"began"]],
+"0208": [["climatologist",642488,1940,"born"],["meteorologist",123670,1727,"born"],["meteorologist",124032,1884,"died"],["meteorologist",77634,1886,"died"]],
+"0209": [["climatologist",610596,1898,"born"],["cyclone",22817489,2016,"began"],["heat",5262501,2009,"ended"],["meteorologist",610596,1898,"born"],["tornado",4575042,1972,"ended"],["winter",4575042,1972,"ended"],["winter",7053914,2006,"began"]],
+"0210": [["tornado",5598783,1899,"began"],["winter",5598783,1899,"began"]],
+"0211": [["climatologist",982493,1945,"born"],["cyclone",110797740,2022,"ended"],["cyclone",116761981,2023,"ended"],["tornado",85321004,2020,"founded"]],
+"0212": [["meteorologist",315967,1850,"born"],["meteorologist",775969,1950,"died"],["meteorologist",968686,1685,"born"]],
+"0214": [["meteorologist",162900,1869,"born"],["meteorologist",543240,1848,"born"],["tornado",5598783,1899,"ended"],["winter",5598783,1899,"ended"]],
+"0215": [["climatologist",206017,1950,"born"],["flood",110932715,2022,"happened"],["flood",110932715,2022,"began"],["meteorologist",1338357,1826,"born"],["winter",7053914,2006,"ended"]],
+"0216": [["flood",20871,1962,"began"],["meteorologist",191026,1822,"born"]],
+"0217": [["flood",20871,1962,"ended"],["heat",177090,2012,"ended"],["meteorologist",115525,1740,"born"],["meteorologist",67850,1907,"died"],["meteorologist",854769,1916,"died"]],
+"0218": [["cyclone",61784884,2019,"began"],["cyclone",138100506,2026,"ended"],["flood",116843958,2023,"happened"],["flood",116843958,2023,"began"],["tornado",4346140,2013,"ended"],["winter",4346140,2013,"ended"]],
+"0219": [["climatologist",1348480,1958,"born"],["flood",116843958,2023,"ended"],["meteorologist",320365,1954,"died"]],
+"0220": [["flood",2732058,2010,"happened"],["meteorologist",931278,1837,"born"],["meteorologist",214441,1840,"died"]],
+"0221": [["meteorologist",946774,1958,"died"]],
+"0222": [["climatologist",95897,1960,"born"],["flood",3643277,2007,"happened"],["flood",506912,1651,"began"],["heat",50246896,2018,"began"],["meteorologist",348793,1785,"born"],["meteorologist",84370,1842,"born"]],
+"0225": [["climatologist",327707,1932,"born"],["meteorologist",709194,1889,"born"],["meteorologist",939037,1964,"died"]],
+"0226": [["flood",926626,2010,"began"],["flood",851523,1972,"happened"],["meteorologist",312416,1878,"died"],["meteorologist",2960186,1814,"born"]],
+"0227": [["meteorologist",77634,1814,"born"],["tornado",7737948,1717,"began"],["winter",7737948,1717,"began"]],
+"0228": [["meteorologist",310779,1683,"born"],["meteorologist",2760093,1888,"born"]]
+};

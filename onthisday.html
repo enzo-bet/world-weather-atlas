@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On this day · World Weather Atlas</title>
+<meta name="description" content="On this day in the World Weather Atlas: everything born, released, founded, discovered or that happened on today&rsquo;s date, from Wikidata.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+</head>
+<body data-page="onthisday">
+<main>
+  <section class="hero">
+    <p class="kicker">Every day something new</p>
+    <h1>On <span class="grad">this day</span></h1>
+    <p class="lead" id="olead">Everything in the atlas that was born, released, founded, discovered or happened on this date in history.</p>
+  </section>
+  <div class="otd-nav"><button type="button" class="btn" id="oprev" aria-label="Previous day">◀</button><h2 id="odate">…</h2><button type="button" class="btn" id="onext" aria-label="Next day">▶</button><input type="date" id="opick" aria-label="Pick a date"><button type="button" class="btn" id="otoday">Today</button></div>
+  <div id="oout"><p class="muted">Loading…</p></div>
+  <p class="muted" style="font-size:12.5px;margin-top:18px">Dates come from Wikidata and use the Gregorian calendar. Only entries with an exact day are shown; some dates may be wrong, so check the sources for anything important.</p>
+</main>
+<style>
+.otd-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.otd-nav h2 { margin: 0 6px; min-width: 9ch; } .otd-nav input { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font: 14px var(--sans); }
+.otd-sec { margin: 22px 0 8px; } .otd-sec h3 { margin: 0 0 10px; font-size: 18px; }
+.otd-i { position: relative; } .otd-i .otdy { position: absolute; z-index: 3; left: 10px; bottom: 74px; background: rgba(10,12,20,.82); color: #fff; font: 700 12px var(--sans); padding: 3px 8px; border-radius: 999px; pointer-events: none; }
+</style>
+
+<script src="weatherart.js"></script>
+<script src="wikitext.js"></script>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="extras.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc } = MA, $ = s => document.querySelector(s);
+  const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const ORDER = [["happened", "Happened"], ["born", "Born"], ["released", "Released or published"], ["premiered", "First performed"], ["founded", "Founded or created"], ["opened", "Opened"], ["launched", "Launched"], ["first flight", "First flight"], ["discovered", "Discovered"], ["began", "Began"], ["ended", "Ended"], ["died", "Died"], ["day", "Celebrated"]];
+  const loadMonth = m => new Promise(ok => { if (window.DAYS && DAYS[m]) return ok(); const s = document.createElement("script"); s.src = `data-days-${m}.js`; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  let d = new Date(); const p2 = n => String(n).padStart(2, "0"); const open = {};
+  const want = new URLSearchParams(location.search).get("d"); if (want && /^\d\d-\d\d$/.test(want)) d = new Date(2024, +want.slice(0, 2) - 1, +want.slice(3));
+  async function show() {
+    const m = p2(d.getMonth() + 1), md = m + p2(d.getDate());
+    $("#odate").textContent = `${d.getDate()} ${MON[d.getMonth()]}`; $("#opick").value = `2024-${m}-${p2(d.getDate())}`;
+    history.replaceState(null, "", "?d=" + m + "-" + p2(d.getDate()));
+    $("#oout").innerHTML = `<p class="muted">Loading…</p>`;
+    await loadMonth(m); const rows = ((window.DAYS || {})[m] || {})[md] || [];
+    if (!rows.length) { $("#oout").innerHTML = `<p class="muted">Nothing in the atlas has this exact date yet. Try another day.</p>`; return; }
+    const ks = [...new Set(rows.map(r => r[0]))].filter(k => KINDS[k]); for (const k of ks) await MA.loadKind(k);
+    const find = r => (EDU[r[0]] || []).find(x => x[1] === r[1]);
+    const seen = new Set(), items = rows.filter(r => { const key = r[1] + r[3]; if (seen.has(key)) return false; seen.add(key); return true; }).map(r => ({ r, x: find(r) })).filter(i => i.x);
+    const now = `${$("#odate").textContent}`; if (now !== `${d.getDate()} ${MON[d.getMonth()]}`) return;
+    $("#olead").textContent = `${items.length.toLocaleString("en")} things in the atlas on ${d.getDate()} ${MON[d.getMonth()]}: births, releases, foundings, discoveries and events from every year.`;
+    $("#oout").innerHTML = ORDER.map(([w, label]) => { const L = items.filter(i => i.r[3] === w).sort((a, b) => (b.x[5] || 0) - (a.x[5] || 0)); if (!L.length) return "";
+      const lim = open[w] ? L.length : 12;
+      return `<section class="otd-sec"><h3>${label} <small class="muted">${L.length}</small></h3><div class="grid">${L.slice(0, lim).map(i => `<div class="otd-i"><span class="otdy">${i.r[2] < 0 ? -i.r[2] + " BC" : i.r[2]}</span>${MA.card(i.r[0], i.x)}</div>`).join("")}</div>${L.length > lim ? `<p style="text-align:center"><button type="button" class="btn" data-w="${w}">Show all ${L.length}</button></p>` : ""}</section>`; }).join("");
+  }
+  $("#oout").addEventListener("click", e => { const b = e.target.closest("button[data-w]"); if (b) { open[b.dataset.w] = 1; show(); } });
+  const step = n => { d = new Date(2024, d.getMonth(), d.getDate() + n); show(); };
+  $("#oprev").onclick = () => step(-1); $("#onext").onclick = () => step(1);
+  $("#otoday").onclick = () => { const t = new Date(); d = new Date(2024, t.getMonth(), t.getDate()); show(); };
+  $("#opick").addEventListener("change", e => { const v = e.target.value; if (v) { const [, mm, dd] = v.split("-"); d = new Date(2024, +mm - 1, +dd); show(); } });
+  d = new Date(2024, d.getMonth(), d.getDate()); show();
+})();
+</script>
+
+<script src="chat.js" data-site="World Weather Atlas" data-repo="enzo-bet/world-weather-atlas" data-repo-id="R_kgDOWIUftQ" data-category="General" data-category-id="DIC_kwDOWIUftc4DMwwu" defer></script>
+<script src="atlas-links.js" data-site="weather" defer></script>
+<script src="/mobile.js" defer></script>
+</body>
+</html>
