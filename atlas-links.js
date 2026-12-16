@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason|weld|space|mineral|art|transport|travel|holiday|relig|invent|math|disaster|toy|hobby|dino|job" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic|film|tv|book|anime|school|lang|alcohol|atom|plumb|woodwork|electric|mason|weld|space|mineral|art|transport|travel|holiday|relig|invent|math|disaster|toy|hobby|dino|job|theatre" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -57,7 +57,8 @@
     toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"],
     hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"],
     dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"],
-    job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"]
+    job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"],
+    theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
